@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/api': {
+      '/api/': {
         target: process.env.LABFLOW_BACKEND_URL ?? 'http://127.0.0.1:8080',
         changeOrigin: true,
         cookieDomainRewrite: '',

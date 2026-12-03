@@ -72,7 +72,7 @@ try {
     await route.continue();
   });
   await context.clearCookies({name:'access_token'});
-  await Promise.all([page, secondTab].map(tab => tab.goto(`${base}/#/projects`)));
+  await Promise.all([page, secondTab].map(tab => tab.goto(`${base}/projects`)));
   await Promise.all([page, secondTab].map(tab => tab.getByRole('heading',{name:'Actual experiments',exact:true}).waitFor()));
   assert.equal(refreshes, 1);
   assert.equal(await secondTab.getByRole('button', { name: '로그아웃', exact: true }).count(), 1);
@@ -137,7 +137,7 @@ try {
   assert.equal((await anonymous.request.get(base + listPath)).status(), 200);
   assert.deepEqual(await (await anonymous.request.get(base + listPath + "/" + artifactId)).body(), payload);
   assert.equal((await context.request.get(`${base}/api/v1/projects/${project}/runs/${created.runId}/artifacts/${artifactId}`)).status(), 404);
-  await shared.goto(`${base}/#/projects/${createdId}/overview`);
+  await shared.goto(`${base}/projects/${createdId}/overview`);
   await shared.getByRole('img',{name:'loss 학습 곡선',exact:true}).waitFor();
   assert.equal(await shared.getByRole('button',{name:'프로젝트 수정',exact:true}).count(),0);await anonymous.close();
   await page.getByRole('navigation',{name:'프로젝트 화면'}).getByRole('link',{name:'설정',exact:true}).click();
@@ -149,11 +149,11 @@ try {
   const deletion=page.getByRole('dialog',{name:'프로젝트 삭제 확인'});
   await deletion.getByLabel('삭제할 프로젝트 이름').fill('Renamed through UI');
   await deletion.getByRole('button',{name:'영구 삭제'}).click();
-  await page.waitForURL('**/#/projects');
+  await page.waitForURL('**/projects');
   await page.getByRole('heading',{name:'Actual experiments',exact:true}).waitFor();
   assert.equal((await context.request.get(`${base}/api/v1/projects/${createdId}`)).status(),404);
-  await page.getByRole('button',{name:'로그아웃',exact:true}).click();await page.waitForURL('**/#/login');
-  await page.goto(`${base}/#/projects`);await page.getByRole('alert').waitFor();
+  await page.getByRole('button',{name:'로그아웃',exact:true}).click();await page.waitForURL('**/login');
+  await page.goto(`${base}/projects`);await page.getByRole('alert').waitFor();
   assert.equal(await page.locator('.project-card').count(),0);
   assert.deepEqual(errors,[]);
   console.log('PASS: complete Studio through actual HTTP');

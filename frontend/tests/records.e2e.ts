@@ -80,7 +80,7 @@ test('latest records beyond 1000 navigate both ways, pause history polling and r
     await route.fulfill({ json: { items: [], totalPages: 1, totalElements: 0 } });
   });
   try {
-    await page.goto(`${baseURL}/#/records/${project}/${run}/logs`);
+    await page.goto(`${baseURL}/records/${project}/${run}/logs`);
     await page.getByText('log-1004', { exact: true }).waitFor();
     assert.ok(await page.locator('.record-console').evaluate(element => element.scrollHeight - element.scrollTop - element.clientHeight <= 1));
     assert.equal(await page.getByText('log-805', { exact: true }).count(), 1);
@@ -127,7 +127,7 @@ test('record tabs show real metric/text/system data and reset to latest on strea
     await route.fulfill({ json: { items: [], totalPages: 1 } });
   });
   try {
-    await page.goto(`${baseURL}/#/records/${project}/${run}/metrics`);
+    await page.goto(`${baseURL}/records/${project}/${run}/metrics`);
     await page.getByRole('img', { name: 'validation_loss 현재 페이지 학습 곡선' }).waitFor();
     assert.equal(await page.getByRole('cell', { name: run, exact: true }).count(), 1);
     await page.getByRole('link', { name: 'Texts', exact: true }).click();
@@ -151,7 +151,7 @@ test('empty and unauthorized record pages show honest states and an available la
     await route.fulfill({ json: url.pathname.endsWith(`/runs/${run}`) ? { runId: run, name: 'Empty', status: 'RUNNING', startedAt: timestamp } : { items: [], totalPages: 1 } });
   });
   try {
-    await page.goto(`${baseURL}/#/records/${project}/${run}/logs`);
+    await page.goto(`${baseURL}/records/${project}/${run}/logs`);
     await page.getByText('조회할 기록이 없습니다.', { exact: true }).waitFor();
     assert.equal(await page.getByRole('button', { name: '이전 기록', exact: true }).isDisabled(), true);
     forbidden = true;

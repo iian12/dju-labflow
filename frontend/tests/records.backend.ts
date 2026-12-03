@@ -24,7 +24,7 @@ try {
   const errors: string[] = [], queries: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => { if (request.url().includes('/records/logs?')) queries.push(request.url()); });
-  await page.goto(`${base}/#/records/${project}/${run}/logs`);
+  await page.goto(`${base}/records/${project}/${run}/logs`);
   await page.getByText('log-1004', { exact: true }).waitFor();
   assert.equal(await page.getByText('log-805', { exact: true }).count(), 1);
   assert.equal(await page.getByRole('alert').count(), 0);

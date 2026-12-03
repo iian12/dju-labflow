@@ -1,3 +1,4 @@
+import { Link, navigate } from './routing.tsx';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import ThemeToggle from './ThemeToggle.tsx';
@@ -7,7 +8,7 @@ import './auth.css';
 export type AuthMode = 'login' | 'signup' | 'verify';
 
 function Brand() {
-  return <a className="brand" href="#/projects" aria-label="LabFlow 프로젝트"><span className="brand-mark" aria-hidden="true">∿</span>LabFlow<span className="studio">Studio</span></a>;
+  return <Link className="brand" href="/projects" aria-label="LabFlow 프로젝트"><span className="brand-mark" aria-hidden="true">∿</span>LabFlow<span className="studio">Studio</span></Link>;
 }
 
 function Eye({ visible }: { visible: boolean }) {
@@ -60,17 +61,17 @@ export default function AuthPage({ mode, email, setEmail, onLogin }: { mode: Aut
       setEmail(address);
       if (signup) {
         await submitAuth('sign-up', { name: name.trim(), email: address, password, confirmPassword: confirm });
-        setPassword(''); setConfirm(''); startCooldown(); location.hash = '/verify';
+        setPassword(''); setConfirm(''); startCooldown(); navigate('/verify');
       } else if (verify) {
         await submitAuth('email-verifications/verify', { email: address, code: code.trim() });
-        verificationComplete.current = true; location.hash = '/login';
+        verificationComplete.current = true; navigate('/login');
       } else {
         await submitAuth('login', { email: address, password });
         setPassword(''); onLogin();
       }
     } catch (issue) {
       if (mode === 'login' && issue instanceof AuthError && issue.code === 'EMAIL_VERIFICATION_REQUIRED') {
-        location.hash = '/verify';
+        navigate('/verify');
       } else { setError(issue instanceof Error ? issue.message : '요청을 처리하지 못했습니다. 다시 시도해 주세요.'); }
     } finally { submitting.current = false; setBusy(false); }
   }
@@ -106,14 +107,14 @@ export default function AuthPage({ mode, email, setEmail, onLogin }: { mode: Aut
       <div className="auth-story-footer">LabFlow Studio <span>Experiment workspace</span></div>
     </section>
     <div className="auth-form-side">
-      <div className="auth-topbar"><div className="auth-mobile-brand"><Brand/></div><a href="#/projects" className="auth-back">← 프로젝트 둘러보기</a><ThemeToggle/></div>
+      <div className="auth-topbar"><div className="auth-mobile-brand"><Brand/></div><Link href="/projects" className="auth-back">← 프로젝트 둘러보기</Link><ThemeToggle/></div>
       <main className="auth-main">
         <div className="auth-form-heading">
           <div className="auth-eyebrow">{signup ? 'START YOUR WORKSPACE' : verify ? 'ONE MORE STEP' : 'WELCOME BACK'}</div>
           <h1 ref={heading} tabIndex={-1}>{signup ? '회원가입' : verify ? '이메일을 확인해 주세요' : '다시 만나 반가워요'}</h1>
           <p>{signup ? '나만의 실험 공간에서 첫 기록을 시작하세요.' : verify ? '메일로 받은 인증 코드를 입력해 주세요.' : '로그인하고 실험의 흐름을 이어가세요.'}</p>
         </div>
-        {!verify && <nav className="auth-tabs" aria-label="계정 메뉴"><a href="#/login" aria-current={!signup ? 'page' : undefined}>로그인</a><a href="#/signup" aria-current={signup ? 'page' : undefined}>회원가입</a></nav>}
+        {!verify && <nav className="auth-tabs" aria-label="계정 메뉴"><Link href="/login" aria-current={!signup ? 'page' : undefined}>로그인</Link><Link href="/signup" aria-current={signup ? 'page' : undefined}>회원가입</Link></nav>}
         <form onSubmit={submit} aria-busy={busy}>
           <fieldset disabled={busy}>
             <legend className="auth-sr-only">{signup ? '회원가입 정보' : verify ? '이메일 인증 정보' : '로그인 정보'}</legend>
@@ -127,8 +128,8 @@ export default function AuthPage({ mode, email, setEmail, onLogin }: { mode: Aut
             <button type="submit" className="primary auth-submit">{busy ? '처리 중…' : signup ? '계정 만들기' : verify ? '이메일 인증하기' : '로그인'}<span aria-hidden="true">→</span></button>
           </fieldset>
         </form>
-        {verify ? <div className="auth-bottom"><span>인증 메일을 받지 못하셨나요?</span><button type="button" className="auth-text-button" disabled={busy || cooldown > 0 || !email.trim()} onClick={resend}>{cooldown ? `${cooldown}초 후 재발송` : '인증 코드 다시 받기'}</button><a href="#/login">로그인으로 돌아가기</a></div>
-          : <div className="auth-bottom"><span>{signup ? '이미 계정이 있으신가요?' : '아직 계정이 없으신가요?'}</span><a href={signup ? '#/login' : '#/signup'}>{signup ? '로그인' : '회원가입'}</a>{!signup && <a className="auth-verify-link" href="#/verify">이메일 인증</a>}</div>}
+        {verify ? <div className="auth-bottom"><span>인증 메일을 받지 못하셨나요?</span><button type="button" className="auth-text-button" disabled={busy || cooldown > 0 || !email.trim()} onClick={resend}>{cooldown ? `${cooldown}초 후 재발송` : '인증 코드 다시 받기'}</button><Link href="/login">로그인으로 돌아가기</Link></div>
+          : <div className="auth-bottom"><span>{signup ? '이미 계정이 있으신가요?' : '아직 계정이 없으신가요?'}</span><Link href={signup ? '/login' : '/signup'}>{signup ? '로그인' : '회원가입'}</Link>{!signup && <Link className="auth-verify-link" href="/verify">이메일 인증</Link>}</div>}
       </main>
       <footer className="auth-footer">실험의 모든 기록을 한곳에. <span>LabFlow</span></footer>
     </div>

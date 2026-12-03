@@ -39,7 +39,7 @@ try {
   assert.equal((await anonymous.request.get(base+'/api/v1/projects')).status(),401);
   assert.equal((await anonymous.request.get(base+'/api/v1/auth/csrf',{headers:{Origin:'https://untrusted.example'}})).status(),403);
   pass('external HTTPS, frontend, anonymous access controls and origin rejection');
-  await page.goto(base+'/#/login');
+  await page.goto(base+'/login');
   await page.getByLabel('이메일',{exact:true}).fill(credentials.email);
   await page.getByLabel('비밀번호',{exact:true}).fill(credentials.password);
   await page.getByRole('button',{name:'로그인',exact:true}).click();
@@ -74,7 +74,7 @@ try {
   const downloaded=await context.request.get(base+runPath+'/artifacts/'+run.artifactId);
   assert.equal(downloaded.status(),200);
   assert.equal(createHash('sha256').update(await downloaded.body()).digest('hex'),run.sha256);
-  await page.goto(`${base}/#/projects/${projectId}/runs/${run.runId}/logs`);
+  await page.goto(`${base}/projects/${projectId}/runs/${run.runId}/logs`);
   await page.getByText('External SDK round-trip log',{exact:true}).waitFor();
   await page.screenshot({path:folder+'external-desktop.png',fullPage:true});
   await page.setViewportSize({width:390,height:844});

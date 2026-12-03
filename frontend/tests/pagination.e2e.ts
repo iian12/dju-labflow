@@ -41,7 +41,7 @@ test('server pages bound summary reads and preserve selections across search, so
     return route.fulfill({ status: 404, json: { message: `Unexpected ${path}` } });
   });
   try {
-    await page.goto(`${base}/#/projects/1/runs`);
+    await page.goto(`${base}/projects/1/runs`);
     await page.getByRole('link', { name: 'run-001', exact: true }).waitFor();
     assert.equal(await page.locator('tbody tr').count(), 20);
     assert.equal(lists.length, 1);
@@ -82,7 +82,7 @@ test('server pages bound summary reads and preserve selections across search, so
     await page.getByRole('heading', { name: '프로젝트 정보', exact: true }).waitFor();
     await page.clock.runFor(11000);
     assert.equal(lists.length, count, 'Settings do not fetch the Run list');
-    await page.goto(`${base}/#/projects/1/runs/1/parameters`);
+    await page.goto(`${base}/projects/1/runs/1/parameters`);
     await page.getByRole('heading', { name: '학습 설정', exact: true }).waitFor();
     await page.clock.runFor(11000);
     assert.equal(lists.length, count, 'Details do not fetch the Run list');
@@ -103,7 +103,7 @@ test('terminal records load the final page and stop automatic polling', async ()
     return route.fulfill({ json: { items: [], totalPages: 0 } });
   });
   try {
-    await page.goto(`${base}/#/records/1/1/logs`);
+    await page.goto(`${base}/records/1/1/logs`);
     await page.getByText('working', { exact: true }).waitFor();
     completed = true;
     await page.clock.runFor(5100);
@@ -138,7 +138,7 @@ test('summary polling updates visible runs, reads the final value, then stops un
     return route.fulfill({ status: 404, json: {} });
   });
   try {
-    await page.goto(`${base}/#/projects/1/runs`);
+    await page.goto(`${base}/projects/1/runs`);
     await page.getByRole('cell', { name: '0.5', exact: true }).waitFor();
     value = 0.75;
     await page.clock.runFor(5100);
@@ -181,7 +181,7 @@ test('summary polling pauses in hidden tabs, backs off failures, and never overl
     return route.fulfill({ status: 404, json: {} });
   });
   try {
-    await page.goto(`${base}/#/projects/1/runs`);
+    await page.goto(`${base}/projects/1/runs`);
     await page.getByRole('cell', { name: '0.5', exact: true }).waitFor();
     await page.evaluate(() => Object.defineProperty(document, 'hidden', { configurable: true, value: true }));
     const beforeHidden = reads;

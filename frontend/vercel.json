@@ -9,7 +9,13 @@
     "api/**/*.mjs": { "maxDuration": 30 }
   },
   "rewrites": [
-    { "source": "/api/v1/:path*", "destination": "/api/proxy?__labflow_path=:path*" }
+    { "source": "/api/v1/:path*", "destination": "/api/proxy?__labflow_path=:path*" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/signup", "destination": "/index.html" },
+    { "source": "/verify", "destination": "/index.html" },
+    { "source": "/projects/:path*", "destination": "/index.html" },
+    { "source": "/records/:path*", "destination": "/index.html" },
+    { "source": "/api-test/:path*", "destination": "/index.html" }
   ],
   "headers": [
     {

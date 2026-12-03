@@ -1,3 +1,4 @@
+import { Link } from './routing.tsx';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import DragScroll from './DragScroll.tsx';
@@ -5,18 +6,18 @@ import DragScroll from './DragScroll.tsx';
 type NavigationProject = { id: string; name: string; count?: number };
 export default function ProjectNavigation({ projects, project, onCreate }: { projects: NavigationProject[]; project?: NavigationProject; onCreate: () => void }) {
   return <>
-    <a className={'nav ' + (!project ? 'active' : '')} href="#/projects">
+    <Link className={'nav ' + (!project ? 'active' : '')} href="/projects">
       <span>모든 프로젝트</span>
-    </a>
+    </Link>
     <div className="project-nav-heading">
       <span>프로젝트</span>
       <button type="button" aria-label="새 프로젝트" onClick={onCreate}>+</button>
     </div>
     <DragScroll as="nav" className="project-nav" label="프로젝트 바로가기">
-      {projects.map(item => <a
+      {projects.map(item => <Link
         key={item.id}
         className={'project-nav-item ' + (item.id === project?.id ? 'active' : '')}
-        href={'#/projects/' + item.id + '/overview'}
+        href={'/projects/' + item.id + '/overview'}
         aria-label={item.name}
         aria-current={item.id === project?.id ? 'page' : undefined}
         draggable={false}
@@ -27,7 +28,7 @@ export default function ProjectNavigation({ projects, project, onCreate }: { pro
         </span>
         <ProjectName name={item.name}/>
         {item.count != null && <span className="project-nav-count">{item.count}</span>}
-      </a>)}
+      </Link>)}
     </DragScroll>
   </>;
 }

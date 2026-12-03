@@ -41,10 +41,10 @@ test('heartbeat disconnection recovers on polling and only the owner can manuall
     return route.fulfill({ status: 404, json: { message: 'unexpected request' } });
   });
   try {
-    await page.goto(`${base}/#/projects/${projectId}/runs`);
+    await page.goto(`${base}/projects/${projectId}/runs`);
     await page.locator('.runs-table .badge.DISCONNECTED').waitFor();
     await page.getByRole('button', { name: /^진행 중 1$/ }).waitFor();
-    await page.goto(`${base}/#/projects/${projectId}/runs/${runId}/environment`);
+    await page.goto(`${base}/projects/${projectId}/runs/${runId}/environment`);
     await page.getByText('클라이언트 연결이 끊겼습니다', { exact: true }).waitFor();
     await page.getByRole('button', { name: 'Run 종료 처리', exact: true }).waitFor();
     await page.setViewportSize({ width: 390, height: 844 });

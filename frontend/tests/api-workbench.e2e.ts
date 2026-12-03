@@ -18,7 +18,7 @@ test('only ADMIN sees the API test entry and can open the route', async () => {
         if (path.endsWith('/admin/api-test')) { gates++; return route.fulfill({ status: role === 'ADMIN' ? 200 : 403, json: operations }); }
         return route.fulfill({ status: 401, json: {} });
       });
-      await page.goto(`${base}/#/api-test`);
+      await page.goto(`${base}/api-test`);
       if (role === 'ADMIN') {
         await page.getByRole('heading', { name: 'API 테스트', exact: true }).waitFor();
         assert.ok(gates > 0);
@@ -55,7 +55,7 @@ test('workbench preserves request precision, masks secrets, fits themes and bloc
     return route.fulfill({ status: 404, json: {} });
   });
   try {
-    await page.goto(`${base}/#/api-test/run-metrics`);
+    await page.goto(`${base}/api-test/run-metrics`);
     await page.getByRole('heading', { name: 'API 테스트', exact: true }).waitFor();
     await page.getByLabel('Run ID', { exact: true }).fill('9223372036854775801');
     await page.getByLabel('SDK API key', { exact: true }).fill('lfp_private-test-key');

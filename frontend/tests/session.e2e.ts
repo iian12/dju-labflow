@@ -49,7 +49,7 @@ for (const fallback of [false, true]) {
     const errors: string[] = [];
     for (const page of [first, second]) page.on('pageerror', error => errors.push(error.message));
     try {
-      await Promise.all([first.goto(`${base}/#/projects`), second.goto(`${base}/#/projects`)]);
+      await Promise.all([first.goto(`${base}/projects`), second.goto(`${base}/projects`)]);
       await state.entered.promise;
       // Both tabs have a stale access cookie while one refresh is in flight.
       await first.waitForTimeout(150);
@@ -72,7 +72,7 @@ test('logout waits for another tab refresh and clears both tabs without resurrec
   const state = await backend(context, true);
   const first = await context.newPage(), second = await context.newPage();
   try {
-    await Promise.all([first.goto(`${base}/#/projects`), second.goto(`${base}/#/projects`)]);
+    await Promise.all([first.goto(`${base}/projects`), second.goto(`${base}/projects`)]);
     await Promise.all([first, second].map(page => page.getByRole('heading', { name: '첫 프로젝트를 만들어 보세요' }).waitFor()));
     state.access = false;
     const request = first.evaluate(async () => {
@@ -85,7 +85,7 @@ test('logout waits for another tab refresh and clears both tabs without resurrec
     await second.waitForTimeout(100);
     assert.equal(state.logouts, 0, 'Logout must wait for the refresh lock');
     state.release.resolve();
-    await second.waitForURL('**/#/login');
+    await second.waitForURL('**/login');
     await request;
     await first.waitForFunction(() => !Array.from(document.querySelectorAll('button')).some(button => button.textContent === '로그아웃'));
     assert.equal(state.logouts, 1);

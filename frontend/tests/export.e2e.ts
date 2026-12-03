@@ -71,7 +71,7 @@ test('export waits for parameters and includes every record kind and cursor page
     await route.fulfill({ json: { ...emptyPage, items: records[kind as keyof typeof records] } });
   });
   try {
-    await page.goto(`${base}/#/projects/${projectId}/runs/${runId}/artifacts`);
+    await page.goto(`${base}/projects/${projectId}/runs/${runId}/artifacts`);
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: '전체 기록 다운로드', exact: true }).click();
     await requested.promise;
@@ -107,7 +107,7 @@ for (const failure of ['parameters', 'logs']) {
       await route.fulfill({ json: emptyPage });
     });
     try {
-      await page.goto(`${base}/#/projects/${projectId}/runs/${runId}/artifacts`);
+      await page.goto(`${base}/projects/${projectId}/runs/${runId}/artifacts`);
       await page.getByRole('button', { name: '전체 기록 다운로드', exact: true }).click();
       const alert = page.getByRole('alert');
       await alert.waitFor();

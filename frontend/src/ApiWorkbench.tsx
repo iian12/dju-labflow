@@ -1,3 +1,4 @@
+import { Link, navigate } from './routing.tsx';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { api, ApiError } from './api.ts';
@@ -23,7 +24,7 @@ export default function AdminApiPage({ selectedId, scope, sessionChanged }: { se
   }
   if (access.loading) return <p role="status" className="live-empty">관리자 권한을 확인하는 중…</p>;
   const denied = blocked ?? access.error;
-  if (denied || !access.data) return <><ErrorBox error={denied}/><Empty title="ADMIN 전용 페이지입니다"><p>관리자 계정으로 로그인해 주세요.</p><a href="#/login">로그인 →</a></Empty></>;
+  if (denied || !access.data) return <><ErrorBox error={denied}/><Empty title="ADMIN 전용 페이지입니다"><p>관리자 계정으로 로그인해 주세요.</p><Link href="/login">로그인 →</Link></Empty></>;
   return <ApiWorkbench selectedId={selectedId} operations={access.data} verifyAccess={verifyAccess} sessionChanged={sessionChanged}/>;
 }
 
@@ -46,7 +47,7 @@ function ApiWorkbench({ selectedId, operations, verifyAccess, sessionChanged }: 
   const available = new Set(operations.map(item => `${item.method} ${item.path}`));
   const supported = available.has(`${endpoint.method} ${endpoint.path}`);
   const missing = operations.filter(item => !endpoints.some(entry => entry.method === item.method && entry.path === item.path));
-  const go = (id: string) => { location.hash = `/api-test/${id}`; };
+  const go = (id: string) => { navigate(`/api-test/${id}`); };
   const updateContext = (key: keyof Context, value: string) => setContext(previous => ({ ...previous, [key]: value, ...(key === 'projectId' ? { version: '' } : {}) }));
   const fieldValue = (field: Field) => (field.binding ? context[field.binding] : values[endpoint.id][field.name]) ?? '';
   const changeField = (field: Field, value: string) => {
@@ -110,7 +111,7 @@ function ApiWorkbench({ selectedId, operations, verifyAccess, sessionChanged }: 
     </section>
     <div className="api-workspace"><section className="panel api-endpoints" aria-label="API 목록"><div className="section-title"><h2>Endpoints</h2></div><label className="api-search">API 검색<input aria-label="API 검색" value={search} onChange={event => setSearch(event.target.value)} placeholder="이름 또는 경로 검색"/></label><nav aria-label="API 선택">{groups.map(group => {
       const items = endpoints.filter(item => item.group === group.id && `${item.title} ${item.path} ${item.method}`.toLowerCase().includes(search.toLowerCase()));
-      return items.length > 0 && <div className="api-group" key={group.id}><h3>{group.title}</h3>{items.map(item => <a key={item.id} href={`#/api-test/${item.id}`} aria-current={endpoint.id === item.id ? 'page' : undefined} className={endpoint.id === item.id ? 'active' : ''}><span className={`api-method method-${item.method.toLowerCase()}`}>{item.method}</span><span>{item.title}</span></a>)}</div>;
+      return items.length > 0 && <div className="api-group" key={group.id}><h3>{group.title}</h3>{items.map(item => <Link key={item.id} href={`/api-test/${item.id}`} aria-current={endpoint.id === item.id ? 'page' : undefined} className={endpoint.id === item.id ? 'active' : ''}><span className={`api-method method-${item.method.toLowerCase()}`}>{item.method}</span><span>{item.title}</span></Link>)}</div>;
     })}</nav></section>
       <section className="panel api-request" aria-label="API 요청"><div className="section-title"><h2>{endpoint.title}</h2><span className="api-expected">예상 {endpoint.status}</span></div><form onSubmit={event => void submit(event)}><p>{endpoint.description}</p><div className="api-route"><span className={`api-method method-${endpoint.method.toLowerCase()}`}>{endpoint.method}</span><code>{endpoint.path}</code></div><small className="api-auth-summary">{endpoint.auth === 'key' ? '프로젝트 API key' : anonymous ? '쿠키 제외' : '브라우저 쿠키'} · {endpoint.csrf ? `CSRF ${autoCsrf && !anonymous ? '자동 적용' : '제외'}` : 'CSRF 불필요'}</small>
         <fieldset disabled={pending} className="api-fields">

@@ -40,7 +40,7 @@ test('workspace uses API data for list, dynamic metrics, comparisons and session
   });
   try {
     await page.addInitScript(()=>localStorage.setItem('lf-projects-v1',JSON.stringify([{id:'vision',name:'STALE DEMO'}])));
-    await page.goto(`${base}/#/projects`);
+    await page.goto(`${base}/projects`);
     await page.getByRole('heading',{name:'Stored project',exact:true}).waitFor();
     assert.equal(await page.getByText('STALE DEMO',{exact:true}).count(),0);
     await page.locator('.project-card').click();
@@ -62,7 +62,7 @@ test('workspace uses API data for list, dynamic metrics, comparisons and session
     await page.setViewportSize({width:390,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await page.getByRole('button',{name:'로그아웃',exact:true}).click();
-    await page.waitForURL('**/#/login');
+    await page.waitForURL('**/login');
     assert.equal(authenticated,false);
     assert.ok(calls.some(path=>path.includes('/runs/compare?')));
     assert.deepEqual(errors,[]);
@@ -77,7 +77,7 @@ test('API failures never fall back to demo projects and recovery loads real empt
     return route.fulfill({status:fail?503:200,json:fail?{message:'일시적인 서버 오류'}:{items:[],page:0,size:100,totalPages:1,totalElements:0}});
   });
   try {
-    await page.goto(`${base}/#/projects`);
+    await page.goto(`${base}/projects`);
     await page.getByRole('alert').waitFor();
     assert.equal(await page.locator('.project-card').count(),0);
     fail=false;await page.getByRole('button',{name:'다시 불러오기'}).click();
